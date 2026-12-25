@@ -9,9 +9,9 @@ Full-stack video-to-clips app (React + Vite, Express, SQLite) with async job pol
 
 ## UI Preview
 
-| Home | Home (Section 2) |
-| :---: | :---: |
-| ![Home](./docs/screenshots/home.png) | ![Home 2](./docs/screenshots/home2.png) |
+| Home |
+| :---: |
+| ![Home](./docs/screenshots/home.png)
 
 | Login | Register |
 | :---: | :---: |
