@@ -1,0 +1,289 @@
+.cf-home-wrap {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Section 1: Borderless soft tinted card */
+.cf-clipping-card {
+  padding: 28px 30px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.16) 0%,
+    rgba(236, 72, 153, 0.11) 55%,
+    rgba(99, 102, 241, 0.13) 100%
+  );
+}
+
+.cf-clipping-head {
+  margin-bottom: 20px;
+}
+
+.cf-clipping-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+
+.cf-clipping-sparkle {
+  color: #f472b6;
+}
+
+.cf-clipping-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.cf-clipping-sub {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(235, 228, 255, 0.72);
+}
+
+/* Input bar + GET CLIPS button */
+.cf-input-shell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 7px 7px 18px;
+  border-radius: 999px;
+  background: rgba(15, 11, 26, 0.88);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf-input-shell.is-dragging {
+  background: rgba(45, 24, 78, 0.92);
+  box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.55);
+}
+
+.cf-input-icon {
+  flex-shrink: 0;
+  color: rgba(216, 180, 254, 0.75);
+}
+
+.cf-video-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.cf-video-input::placeholder {
+  color: rgba(226, 217, 245, 0.52);
+}
+
+.cf-get-clips-btn {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  color: #ffffff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.cf-get-clips-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Upload local file row */
+.cf-clipping-actions {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cf-hidden-file {
+  display: none;
+}
+
+.cf-upload-local-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(15, 11, 26, 0.78);
+  color: rgba(245, 241, 255, 0.9);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cf-upload-local-btn:hover {
+  background: rgba(124, 58, 237, 0.28);
+  color: #ffffff;
+}
+
+/* Section 2: Recent Projects */
+.cf-recent-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cf-recent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cf-recent-title {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cf-view-all-btn {
+  border: none;
+  background: transparent;
+  color: #f472b6;
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cf-view-all-btn:hover {
+  color: #fbcfe8;
+  text-decoration: underline;
+}
+
+.cf-recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cf-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cf-project-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.cf-project-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cf-project-thumb.is-accent-a {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.55), rgba(236, 72, 153, 0.35));
+}
+
+.cf-project-thumb.is-accent-b {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.55), rgba(192, 132, 252, 0.38));
+}
+
+.cf-project-thumb.is-accent-c {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.52), rgba(244, 114, 182, 0.42));
+}
+
+.cf-project-duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(7, 5, 14, 0.82);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-project-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(235, 228, 255, 0.76);
+}
+
+@media (max-width: 900px) {
+  .cf-recent-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-clipping-card {
+    padding: 22px 18px;
+  }
+
+  .cf-input-shell {
+    flex-wrap: wrap;
+    border-radius: 18px;
+    padding: 10px 12px;
+  }
+
+  .cf-get-clips-btn {
+    width: 100%;
+  }
+}
+
+/*  */
+ 
+.cf-project-card.is-clickable {
+  cursor: pointer;
+}
+
+.cf-project-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cf-project-thumb-icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cf-recent-empty,
+.cf-recent-empty-title {
+  margin: 0;
+  color: rgba(235, 228, 255, 0.72);
+  font-size: 0.92rem;
+}
+
+.cf-recent-empty-box {
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

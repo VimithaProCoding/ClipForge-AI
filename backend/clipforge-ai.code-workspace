@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../NodeJS/Express"
+		},
+		{
+			"path": "../../HTML/Fontend Backend"
+		}
+	],
+	"settings": {}
+}
