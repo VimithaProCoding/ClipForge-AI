@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
+  ArrowLeft,
   Upload,
   Globe,
   ChevronDown,
@@ -235,8 +236,19 @@ const NewJobPage: React.FC = () => {
     <div className="cf-addjob-shell">
       <TopNavOnly onBrandClick={() => navigate('/jobs')} />
 
+      <div className="cf-addjob-subbar">
+        <button
+          type="button"
+          className="cf-back-btn"
+          onClick={() => navigate('/jobs')}
+        >
+          <ArrowLeft size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span>Back</span>
+        </button>
+      </div>
+
       <main className="cf-addjob-main">
-        <form className="cf-addjob-card" onSubmit={(e) => void handleSubmit(e)}>
+        <form className="cf-addjob-card cf-stagger-1" onSubmit={(e) => void handleSubmit(e)}>
           <input
             ref={fileInputRef}
             type="file"
@@ -250,7 +262,7 @@ const NewJobPage: React.FC = () => {
 
           {!videoMeta ? (
             <div
-              className={`cf-dropzone ${isDragging ? 'is-dragging' : ''}`}
+              className={`cf-dropzone cf-stagger-2 ${isDragging ? 'is-dragging' : ''}`}
               onDragOver={(e) => {
                 e.preventDefault();
                 setIsDragging(true);
@@ -270,7 +282,7 @@ const NewJobPage: React.FC = () => {
               </button>
             </div>
           ) : (
-            <div className="cf-file-preview">
+            <div className="cf-file-preview cf-pop-in">
               <div className="cf-file-thumb-wrap">
                 {videoMeta.coverUrl ? (
                   <img
@@ -306,9 +318,9 @@ const NewJobPage: React.FC = () => {
             </div>
           )}
 
-          {fileError && <p className="cf-file-error">{fileError}</p>}
+          {fileError && <p className="cf-file-error cf-shake-in">{fileError}</p>}
 
-          <div className="cf-field-group" ref={langMenuRef}>
+          <div className="cf-field-group cf-stagger-3" ref={langMenuRef}>
             <span className="cf-field-label">Video language</span>
             <div className={`cf-dropdown ${isLangOpen ? 'is-open' : ''}`}>
               <button
@@ -350,7 +362,7 @@ const NewJobPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="cf-field-group" ref={modelMenuRef}>
+          <div className="cf-field-group cf-stagger-4" ref={modelMenuRef}>
             <span className="cf-field-label">AI model</span>
             <div className={`cf-dropdown ${isModelOpen ? 'is-open' : ''}`}>
               <button
@@ -392,7 +404,7 @@ const NewJobPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="cf-field-group">
+          <div className="cf-field-group cf-stagger-5">
             <span className="cf-field-label">Select music type</span>
             <div className="cf-segmented-3" role="group" aria-label="Select music type">
               <button
@@ -424,7 +436,7 @@ const NewJobPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="cf-clips-box">
+          <div className="cf-clips-box cf-stagger-6">
             <div className="cf-clips-top">
               <span className="cf-clips-title">Number of clips</span>
               <span className="cf-clips-value">{clipCount}</span>
@@ -439,7 +451,7 @@ const NewJobPage: React.FC = () => {
             </div>
           </div>
 
-          <button type="submit" className="cf-generate-btn" disabled={submitting}>
+          <button type="submit" className="cf-generate-btn cf-stagger-7" disabled={submitting}>
             <Sparkles size={17} aria-hidden="true" />
             <span>{submitting ? 'Uploading...' : 'Genarate Clips'}</span>
           </button>

@@ -5,20 +5,9 @@
   cursor: pointer;
 }
 
-.cf-app-shell {
-  min-height: 100vh;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(circle at 85% 0%, rgba(192, 132, 252, 0.12), transparent 42%),
-    radial-gradient(circle at 15% 100%, rgba(244, 114, 182, 0.08), transparent 45%),
-    #07050e;
-  color: #f5f1ff;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-/* Topbar */
+/* =========================================================
+   STANDALONE TOPBAR (TopNavOnly — used on /jobs/new, etc.)
+   ========================================================= */
 .cf-app-topbar {
   position: sticky;
   top: 0;
@@ -29,6 +18,7 @@
   align-items: center;
   justify-content: space-between;
   background: rgba(10, 8, 18, 0.84);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -43,7 +33,7 @@
 
 .cf-brand-main {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.5rem;
+  font-size: clamp(1.28rem, 1.8vw, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #ffffff;
@@ -51,7 +41,7 @@
 
 .cf-brand-ai {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.08rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 2px 9px;
@@ -66,33 +56,76 @@
   gap: 6px;
   padding: 5px 11px;
   border-radius: 8px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(235, 228, 255, 0.82);
+  color: rgba(235, 228, 255, 0.85);
   font-size: 0.78rem;
   font-weight: 500;
-  box-shadow: none;
+  flex-shrink: 0;
 }
 
 .cf-credits-icon {
-  color: rgba(235, 228, 255, 0.82);
+  color: rgba(235, 228, 255, 0.85);
 }
 
-/* Body Layout */
-.cf-app-body {
-  flex: 1;
+/* =========================================================
+   WORKSPACE LOCKED SHELL (AppLayout)
+   ========================================================= */
+.cf-app-shell {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
   display: flex;
-  min-height: calc(100vh - 68px);
+  flex-direction: row;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(192, 132, 252, 0.12), transparent 42%),
+    radial-gradient(circle at 15% 100%, rgba(244, 114, 182, 0.08), transparent 45%),
+    #07050e;
+  color: #f5f1ff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Left Sidebar */
+/* Full-Height Left Sidebar */
 .cf-app-sidebar {
-  width: 248px;
+  width: clamp(220px, 19vw, 256px);
+  height: 100%;
   flex-shrink: 0;
-  padding: 12px 14px 18px;
+  padding: 0 14px 18px;
   display: flex;
   flex-direction: column;
-  background: rgba(11, 8, 20, 0.9);
+  background: #0b0816;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  z-index: 30;
+}
+
+.cf-app-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.cf-sidebar-brand-row {
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+
+.cf-sidebar-close-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(235, 228, 255, 0.85);
+  cursor: pointer;
 }
 
 /* Row 1: Profile Card */
@@ -108,6 +141,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
+  flex-shrink: 0;
   transition: background-color 0.2s ease;
 }
 
@@ -116,8 +150,8 @@
 }
 
 .cf-avatar-square {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   border-radius: 10px;
   display: grid;
@@ -125,7 +159,7 @@
   background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
   color: #ffffff;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -208,24 +242,261 @@
 
 .cf-nav-item.is-active {
   color: #ffffff;
-  background: linear-gradient(90deg, rgba(168, 85, 247, 0.22), rgba(244, 114, 182, 0.12));
-  box-shadow: none;
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.24), rgba(244, 114, 182, 0.12));
 }
 
 .cf-sidebar-footer {
   margin-top: auto;
   padding-top: 14px;
+  flex-shrink: 0;
 }
 
-/* Main Content */
-.cf-app-main {
+/* Right Column: Distinct Topbar + Independently Scrollable Outlet */
+.cf-app-right {
   flex: 1;
   min-width: 0;
-  padding: 28px 32px 44px;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
+.cf-workspace-topbar {
+  height: 68px;
+  flex-shrink: 0;
+  padding: 0 clamp(16px, 2.5vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* background: rgba(20, 15, 36, 0.78); */
+  /* border-bottom: 1px solid rgba(255, 255, 255, 0.07); */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 20;
+}
+
+.cf-workspace-topbar-left {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cf-search-wrap {
+  position: relative;
+  width: min(180px, 100%);
+  min-width: 0;
+}
+
+/* Serach bae */
+
+.cf-search-box {
+  height: 40px;
+  width: 100%;
+  padding: 0 10px 0 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 8, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.cf-search-box:focus-within,
+.cf-search-box.is-open {
+  background: rgba(15, 10, 30, 0.94);
+  border-color: rgba(192, 132, 252, 0.58);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+}
+
+.cf-search-icon {
+  flex-shrink: 0;
+  color: rgba(235, 228, 255, 0.68);
+}
+
+.cf-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+
+.cf-search-input::placeholder {
+  color: rgba(235, 228, 255, 0.48);
+}
+
+.cf-search-filter-pill {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(168, 85, 247, 0.22);
+  color: #f3e8ff;
+}
+
+
+
+.cf-search-filter-pill.is-processing {
+  border-color: rgba(192, 132, 252, 0.5);
+  background: rgba(168, 85, 247, 0.2);
+  color: #e9d5ff;
+}
+
+.cf-search-filter-pill.is-failed {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+}
+
+.cf-search-clear-btn {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(235, 228, 255, 0.8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cf-search-clear-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.cf-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(270px, 100%);
+  padding: 8px;
+  border-radius: 14px;
+  background: #120d22;
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cf-search-dropdown-title {
+  padding: 4px 10px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(235, 228, 255, 0.55);
+}
+
+.cf-search-option {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(245, 241, 255, 0.9);
+  font-size: 0.86rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.cf-search-option:hover,
+.cf-search-option.is-selected {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(192, 132, 252, 0.35);
+}
+
+.cf-search-option.is-completed svg { color: #4ade80; }
+.cf-search-option.is-processing svg { color: #c084fc; }
+.cf-search-option.is-failed svg { color: #f87171; }
+
+.cf-option-tag {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #f3e8ff;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cf-spin-slow {
+  animation: cfSpinSlow 1.6s linear infinite;
+}
+
+@keyframes cfSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+/*  */
+
+.cf-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Independent Scroll Container for Outlet */
+.cf-app-main {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: clamp(18px, 2.5vw, 28px) clamp(16px, 3vw, 32px) 44px;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(192, 132, 252, 0.32) transparent;
+}
+
+.cf-app-main::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cf-app-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cf-app-main::-webkit-scrollbar-thumb {
+  background: rgba(192, 132, 252, 0.28);
+  border-radius: 999px;
+}
+
+.cf-app-main::-webkit-scrollbar-thumb:hover {
+  background: rgba(192, 132, 252, 0.48);
+}
+
+.cf-sidebar-backdrop {
+  display: none;
+}
+
+/* Placeholder utility classes */
 .cf-test-placeholder {
   padding: 28px;
   border-radius: 16px;
@@ -243,20 +514,38 @@
   color: rgba(235, 228, 255, 0.7);
 }
 
-@media (max-width: 768px) {
-  .cf-app-body {
-    flex-direction: column;
+/* =========================================================
+   RESPONSIVE / WINDOW SCALING (<= 820px)
+   ========================================================= */
+@media (max-width: 820px) {
+  .cf-mobile-menu-btn,
+  .cf-sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .cf-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 2, 10, 0.68);
+    backdrop-filter: blur(4px);
+    z-index: 45;
   }
 
   .cf-app-sidebar {
-    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(270px, 82vw);
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 24px 0 60px rgba(0, 0, 0, 0.65);
   }
 
-  .cf-app-main {
-    padding: 20px 16px 32px;
-  }
-
-  .cf-sidebar-footer {
-    margin-top: 12px;
+  .cf-app-sidebar.is-open {
+    transform: translateX(0);
   }
 }
+

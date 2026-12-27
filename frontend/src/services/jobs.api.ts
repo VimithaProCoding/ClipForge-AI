@@ -11,7 +11,10 @@ export interface JobDetail extends JobSummary {
   message?: string;
   error?: string | null;
   outputFile?: string | null;
+  musicOutput?: string | null;
 }
+
+export type JobDownloadVariant = "main" | "music";
 
 export interface CreateJobOptions {
   language?: string;
@@ -37,14 +40,12 @@ function normalizeJobDetail(raw: any): JobDetail {
     message: job.message ?? job.stepMessage ?? undefined,
     error: job.error ?? job.errorMessage ?? null,
     outputFile: job.outputFile ?? job.output_file ?? null,
+    musicOutput: job.music_output_path ?? null,
   };
 }
 
 export async function listJobs(): Promise<JobSummary[]> {
-  const res = await apiFetch("/api/jobs", {
-    method: "GET",
-  });
-
+  const res = await apiFetch("/api/jobs", { method: "GET" });
   const data = await res.json();
   const list = Array.isArray(data)
     ? data
@@ -58,7 +59,6 @@ export async function getJob(jobId: string): Promise<JobDetail> {
   const res = await apiFetch(`/api/jobs/${encodeURIComponent(jobId)}`, {
     method: "GET",
   });
-
   const data = await res.json();
   return normalizeJobDetail(data);
 }
@@ -81,15 +81,18 @@ export async function createJob(
     method: "POST",
     body: formData,
   });
-
   const data = await res.json();
   return normalizeJobDetail(data);
 }
 
-export async function downloadJobBlob(jobId: string): Promise<Blob> {
-  const res = await apiFetch(`/api/jobs/${encodeURIComponent(jobId)}/download`, {
-    method: "GET",
-  });
-
+export async function downloadJobBlob(
+  jobId: string,
+  variant: JobDownloadVariant = "main"
+): Promise<Blob> {
+  const query = variant === "music" ? "?variant=music" : "";
+  const res = await apiFetch(
+    `/api/jobs/${encodeURIComponent(jobId)}/download${query}`,
+    { method: "GET" }
+  );
   return res.blob();
 }

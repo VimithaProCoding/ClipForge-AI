@@ -12,13 +12,53 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* Sub-bar directly under TopNavOnly */
+.cf-addjob-subbar {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 24px 0;
+  display: flex;
+  align-items: center;
+  animation: cfFadeDown 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
+.cf-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(216, 180, 254, 0.2);
+  background: rgba(20, 14, 36, 0.72);
+  color: rgba(245, 241, 255, 0.9);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
 
-/* Center the entire form card in the remaining area below TopNav */
+.cf-back-btn:hover {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: rgba(216, 180, 254, 0.45);
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.cf-back-btn:active {
+  transform: translateX(-1px) scale(0.98);
+}
+
+/* Center the entire form card in the remaining area below TopNav + Back bar */
 .cf-addjob-main {
   flex: 1;
   width: 100%;
-  padding: 20px 20px 56px;
+  padding: 16px 20px 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -32,9 +72,41 @@
   background: rgba(14, 10, 26, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(16px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.52);
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+/* Staggered Load-in Animations */
+.cf-stagger-1 {
+  animation: cfCardEnter 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.cf-stagger-2 {
+  animation: cfItemEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+.cf-stagger-3 {
+  animation: cfItemEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+.cf-stagger-4 {
+  animation: cfItemEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+.cf-stagger-5 {
+  animation: cfItemEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+.cf-stagger-6 {
+  animation: cfItemEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.cf-stagger-7 {
+  animation: cfItemEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.cf-pop-in {
+  animation: cfPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cf-shake-in {
+  animation: cfShakeIn 0.34s ease both;
 }
 
 .cf-hidden-input {
@@ -52,12 +124,13 @@
   align-items: center;
   text-align: center;
   gap: 8px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .cf-dropzone.is-dragging {
   border-color: #f472b6;
   background: rgba(192, 132, 252, 0.12);
+  transform: scale(1.01);
 }
 
 .cf-dropzone-icon {
@@ -281,6 +354,7 @@
   border: 1px solid rgba(192, 132, 252, 0.26);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(16px);
+  animation: cfMenuOpen 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .cf-dropdown-option {
@@ -306,7 +380,6 @@
 }
 
 .cf-dropdown-option.is-selected {
-  /* background: linear-gradient(90deg, rgba(139, 92, 246, 0.28), rgba(244, 114, 182, 0.16)); */
   background: rgba(169, 85, 247, 0.068);
   color: #ffffff;
 }
@@ -439,12 +512,99 @@
   filter: brightness(1.08);
 }
 
+@keyframes cfFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cfCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cfItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cfPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cfMenuOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cfShakeIn {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
 @media (max-width: 600px) {
+  .cf-addjob-subbar {
+    padding: 12px 16px 0;
+  }
+
   .cf-addjob-card {
     padding: 18px;
   }
 
   .cf-segmented-3 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-addjob-subbar,
+  .cf-stagger-1,
+  .cf-stagger-2,
+  .cf-stagger-3,
+  .cf-stagger-4,
+  .cf-stagger-5,
+  .cf-stagger-6,
+  .cf-stagger-7,
+  .cf-pop-in,
+  .cf-shake-in,
+  .cf-dropdown-menu {
+    animation: none !important;
   }
 }

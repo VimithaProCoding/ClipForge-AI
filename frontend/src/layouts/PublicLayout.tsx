@@ -117,7 +117,7 @@ const PublicLayout: React.FC = () => {
               © 2026 ClipForge AI. All rights reserved.
             </p>
             <div className="cf-footer-meta">
-              <span className="cf-footer-version">Version 1.0.0</span>
+              <span className="cf-footer-version">Version 1.3.1</span>
             </div>
           </div>
         </div>
