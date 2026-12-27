@@ -1,0 +1,20 @@
+src/
+├── App.tsx       # Rout handle
+├── main.tsx
+├── layouts/
+│   ├── PublicLayout.tsx     # Top nav + footer (/, /login, /register)
+│   └── AppLayout.tsx        # Sidebar + topbar + auth guard (/jobs/*)
+├── components/
+│   ├── ProtectedRoute.tsx   # Checks auth -> redirects to /login
+│   ├── JobStatusBadge.tsx   # queued / processing / completed / failed
+│   └── ProgressBar.tsx
+├── pages/
+│   ├── HomePage.tsx
+│   ├── LoginPage.tsx
+│   ├── RegisterPage.tsx
+│   ├── JobsPage.tsx
+│   ├── NewJobPage.tsx
+│   ├── JobDetailPage.tsx
+│   └── NotFoundPage.tsx
+└── services/
+    └── api.ts               # Relative /api/... fetch helpers

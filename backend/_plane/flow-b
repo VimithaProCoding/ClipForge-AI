@@ -1,0 +1,64 @@
+server.js
+  └─▶ jobs.routes.js
+        └─▶ jobs.controller.js (DB job create)
+              └─▶ pipeline.service.js (step-by-step runner)
+                    ├─▶ ai-clip.service.js (Groq API #1)
+                    ├─▶ ai-music.service.js (Groq API #2 + music.json)
+                    └─▶ process-runner.js (exports runPythonScript -> spawns scripts/*.py)
+
+
+
+Backend and middlewares
+
+[ USER / BROWSER ]
+   │
+   ├──► GET / (Frontend UI)
+   │      └──► public/index.html + styles.css + app.js (Upload UI & Progress Bar)
+   │
+   └──► HTTP Requests to Backend (/api/...)
+          │
+          ▼
+     [ server.js ] (Entry Point)
+          ├──► express.static('public') ──► Serves Frontend files
+          ├──► express.static('storage/outputs') ──► Serves final videos to download/play
+          └──► app.use('/api/jobs', jobsRoutes) ──► Routes all job requests
+                 │
+                 ▼
+     [ routes/jobs.routes.js ] (API Endpoints Definition)
+          ├──► POST   /          ──► Multer saves video to 'storage/uploads/' ──► controller.createJob()
+          ├──► GET    /          ──► Fetch all past jobs list ──► controller.getAllJobs()
+          ├──► GET    /:id       ──► Fetch single job status & progress % ──► controller.getJobById()
+          └──► DELETE /:id       ──► Delete job record & cleanup files ──► controller.deleteJob()
+                 │
+                 ▼
+     [ controllers/jobs.controller.js ] (Request & Response Handler)
+          ├──► Inserts initial job record into 'database/clipforge.sqlite' (status: "queued", progress: 0)
+          ├──► Triggers 'pipeline.service.js' in background (Non-blocking / No await)
+          └──► Immediately responds to Frontend with { jobId, status: "queued" } (HTTP 202)
+                 │
+                 ▼
+     [ services/pipeline.service.js ] (Main Processing Engine)
+          │
+          ├──► Step 1: Extract & Transcribe Audio (progress: 20%)
+          │      └──► process-runner.js ──► python scripts/transcribe_audio.py ──► saves transcript.json in 'storage/temp/'
+          │
+          ├──► Step 2: AI Viral Hook Selection (progress: 40%)
+          │      └──► ai-clip.service.js ──► Calls Groq API ──► picks best timestamps & hook_title
+          │
+          ├──► Step 3: AI Music Selection (progress: 50%)
+          │      └──► ai-music.service.js ──► Reads 'config/music.json' ──► Calls Groq API ──► picks track & volume
+          │
+          ├──► Step 4: Vertical Crop & Blur (progress: 65%)
+          │      └──► process-runner.js ──► python scripts/crop_vertical_blur.py ──► 9:16 video in 'storage/temp/'
+          │
+          ├──► Step 5: Generate Styled Captions (progress: 75%)
+          │      └──► process-runner.js ──► python scripts/generate_captions_ass.py ──► uses 'assets/fonts/'
+          │
+          ├──► Step 6: Apply Visual Effects (progress: 85%)
+          │      └──► process-runner.js ──► apply_hook_vignette.py + apply_zoom_pulse.py
+          │
+          ├──► Step 7: Mix Background Music & Final Render (progress: 95%)
+          │      └──► process-runner.js ──► apply_bg_music.py (uses 'assets/music/') ──► saves to 'storage/outputs/final.mp4'
+          │
+          └──► Step 8: Complete (progress: 100%)
+                 └──► Updates 'database/clipforge.sqlite' (status: "completed", output_url: "/outputs/final.mp4")

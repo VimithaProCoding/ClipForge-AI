@@ -1,0 +1,49 @@
+clipforge-ai/
+├── .env
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── server.js
+│
+├── config/
+│   └── music.json
+│
+├── database/
+│   ├── db.js
+│   └── clipforge.sqlite
+│
+├── routes/
+│   └── jobs.routes.js
+│
+├── controllers/
+│   └── jobs.controller.js
+│
+├── services/
+│   ├── pipeline.service.js (main)
+│   ├── ai-clip.service.js
+│   ├── ai-music.service.js
+│   └── process-runner.js
+│
+├── scripts/
+│   ├── transcribe_audio.py
+│   ├── crop_vertical_blur.py
+│   ├── generate_captions_ass.py
+│   ├── apply_hook_vignette.py
+│   ├── apply_zoom_pulse.py
+│   └── apply_bg_music.py
+│
+├── assets/
+│   ├── music/
+│   └── fonts/
+│
+├── storage/
+│   ├── uploads/
+│   ├── temp/
+│   └── outputs/
+│
+└── public/
+    ├── index.html
+    ├── styles.css
+    └── app.js
+    

@@ -10,6 +10,15 @@ const jobsMap = new Map();
 const jobQueue = [];
 let isWorkerBusy = false;
 
+// 1. Helper: API / response walata music_path (null unath) yawanna
+export function serializeJob(job) {
+    if (!job) return null;
+    return {
+        ...job,
+        music_path: job.music_output_path ?? null
+    };
+}
+
 function formatTimestamp(date = new Date()) {
     const pad = (n) => String(n).padStart(2, "0");
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
@@ -116,9 +125,10 @@ async function processNextJob() {
 }
 
 export function listJobsByUser(userId) {
-    return db
+    const rows = db
         .prepare("SELECT * FROM jobs WHERE user_id = ? ORDER BY id DESC")
         .all(userId);
+    return rows.map(serializeJob);
 }
 
 export function getOwnedJob(jobId, userId) {
@@ -130,29 +140,55 @@ export function getOwnedJob(jobId, userId) {
         return null;
     }
 
-    return job;
+    return serializeJob(job);
 }
 
-export function updateJobProgress(jobId, { status = "processing", progress = 0, message = "", outputFile, errorMessage } = {}) {
+// 3. updateJobProgress thula musicOutputPath + clearOutputFile handle karanna
+export function updateJobProgress(
+    jobId,
+    {
+        status = "processing",
+        progress = 0,
+        message = "",
+        outputFile,
+        musicOutputPath,
+        clearOutputFile = false,
+        errorMessage
+    } = {}
+) {
     const now = formatTimestamp();
+
+    const outputSql = clearOutputFile ? "?" : "COALESCE(?, output_file)";
+    const outputParam = clearOutputFile ? null : (outputFile ?? null);
+
     db.prepare(`
         UPDATE jobs
         SET
             status = ?,
             progress = ?,
             message = ?,
-            output_file = COALESCE(?, output_file),
+            output_file = ${outputSql},
+            music_output_path = ?,
             error_message = COALESCE(?, error_message),
             updated_at = ?
         WHERE id = ?
-    `).run(status, progress, message, outputFile ?? null, errorMessage ?? null, now, jobId);
+    `).run(
+        status,
+        progress,
+        message,
+        outputParam,
+        musicOutputPath,
+        errorMessage ?? null,
+        now,
+        jobId
+    );
 
     const updated = db.prepare("SELECT * FROM jobs WHERE id = ?").get(jobId);
     const existing = jobsMap.get(jobId);
     if (existing && updated) {
         jobsMap.set(jobId, { ...existing, ...updated });
     }
-    return updated;
+    return serializeJob(updated);
 }
 
 export function getQueueStats() {

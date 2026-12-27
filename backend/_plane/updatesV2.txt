@@ -1,0 +1,14 @@
+. word by word subtitle rendering
+
+. make descryption with #tags using hook_title, hook_text, reason. (AI)
+
+. Accounts create with API keys. (Credit limit)
+
+. updrage  Vido editing
+
+
+------ backend //
+
+. download with stream
+
+. redis token ++

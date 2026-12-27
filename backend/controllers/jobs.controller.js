@@ -25,7 +25,7 @@ export function createJob(req, res, next) {
         }
 
         const options = {
-            musicMode: req.body?.musicMode || "replace",
+            musicMode: req.body?.musicType || "replace",
             fadeIn: req.body?.fadeIn ?? null,
             fadeOut: req.body?.fadeOut ?? null,
             volume: req.body?.volume ?? null

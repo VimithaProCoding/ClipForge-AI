@@ -27,6 +27,7 @@ db.exec(`
         progress INTEGER NOT NULL DEFAULT 0 CHECK (progress BETWEEN 0 AND 100),
         message TEXT DEFAULT NULL,
         output_file TEXT DEFAULT NULL,
+        music_output_path TEXT DEFAULT NULL,
         error_message TEXT DEFAULT NULL,
         created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL,
@@ -52,14 +53,14 @@ function formatTimestamp(date = new Date()) {
 export function createJob({ userId, message = "Queued for processing" }) {
     const now = formatTimestamp();
     const stmt = db.prepare(`
-        INSERT INTO jobs (user_id, status, progress, message, output_file, error_message, created_at, updated_at)
-        VALUES (?, 'queued', 0, ?, NULL, NULL, ?, ?)
+        INSERT INTO jobs (user_id, status, progress, message, output_file, music_output_path, error_message, created_at, updated_at)
+        VALUES (?, 'queued', 0, ?, NULL, NULL, NULL, ?, ?)
     `);
     const info = stmt.run(userId, message, now, now);
     return getJobById(info.lastInsertRowid);
 }
 
-export function updateJobProgress(id, { status = "running", progress = 0, message = "", outputFile, errorMessage } = {}) {
+export function updateJobProgress(id, { status = "running", progress = 0, message = "", outputFile, music_output_path=null, errorMessage } = {}) {
     const now = formatTimestamp();
     const stmt = db.prepare(`
         UPDATE jobs
@@ -68,11 +69,12 @@ export function updateJobProgress(id, { status = "running", progress = 0, messag
             progress = ?,
             message = ?,
             output_file = COALESCE(?, output_file),
+            music_output_path = COALESCE(?, music_output_path),
             error_message = COALESCE(?, error_message),
             updated_at = ?
         WHERE id = ?
     `);
-    stmt.run(status, progress, message, outputFile ?? null, errorMessage ?? null, now, id);
+    stmt.run(status, progress, message, outputFile ?? null, music_output_path ?? null, errorMessage ?? null, now, id);
     return getJobById(id);
 }
 

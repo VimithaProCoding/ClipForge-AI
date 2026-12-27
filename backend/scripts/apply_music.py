@@ -89,8 +89,8 @@ def main() -> None:
             emit("error", 0, f"Transcript JSON not found: {transcript_json}")
             sys.exit(1)
 
-        if mode == "replace" and os.path.abspath(input_video) == os.path.abspath(output_video):
-            emit("error", 0, "For '--mode replace', '--output' must be a different path from '--input'.")
+        if os.path.abspath(input_video) == os.path.abspath(output_video):
+            emit("error", 0, "'--output' must be a different path from '--input'.")
             sys.exit(1)
 
         emit("running", 15, "Reading music configuration from transcript JSON...")
@@ -121,7 +121,6 @@ def main() -> None:
         fade_out_dur = min(shade_out_sec, duration / 2) if shade_out_sec > 0.0 else 0.0
         fade_out_start = max(0.0, duration - fade_out_dur)
 
-        # Build music chain: loop -> trim -> reset PTS -> volume -> optional SHADE_IN / SHADE_OUT
         bg_filters: list[str] = [
             "aloop=loop=-1:size=2147483647",
             f"atrim=0:{duration:.3f}",
@@ -169,7 +168,7 @@ def main() -> None:
         subprocess.run(cmd, check=True)
 
         if mode == "replace":
-            emit("running", 92, "Removing original input video...")
+            emit("running", 92, "Removing original rendered video...")
             os.remove(input_video)
 
         emit("completed", 100, f"Completed ({mode})! Saved to {os.path.abspath(output_video)}")
